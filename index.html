@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Seguro - Eziquiel</title>
+
+<!-- Estilo visual -->
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0d0d0d, #1a1a40);
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        margin-top: 120px;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #00eaff;
+        text-shadow: 0px 0px 10px #00eaff;
+    }
+
+    input {
+        padding: 12px;
+        width: 150px;
+        border-radius: 8px;
+        border: none;
+        font-size: 20px;
+        text-align: center;
+        outline: none;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        background: #00eaff;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0px 0px 10px #00eaff;
+    }
+
+    button:hover {
+        background: #00b8cc;
+    }
+
+    /* Painel oculto */
+    #painel {
+        display: none;
+        margin-top: 40px;
+        padding: 20px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Área Segura 🔒</h1>
+    <p>Digite o PIN de acesso (3 dígitos)</p>
+
+    <input type="number" id="pin" maxlength="3" placeholder="***">
+
+    <br>
+
+    <button onclick="verificarPIN()">Entrar</button>
+
+    <p id="erro" style="color: red; margin-top: 15px;"></p>
+</div>
+
+<!-- Painel que só aparece com o PIN -->
+<div id="painel">
+    <h2>Bem-vindo, Eziquiel!</h2>
+    <p>Aqui ficará todo o painel privado, mensagens, dados, registros, etc.</p>
+
+    <p style="color:#00eaff">Você está no servidor seguro.</p>
+</div>
+
+<script>
+    const PIN_CORRETO = "123"; // <-- ALTERE O PIN AQUI
+
+    function verificarPIN() {
+        let valor = document.getElementById("pin").value;
+
+        if (valor === PIN_CORRETO) {
+            document.getElementById("painel").style.display = "block";
+            document.getElementById("erro").textContent = "";
+            window.scrollTo(0, 500);
+        } else {
+            document.getElementById("erro").textContent =
+                "PIN incorreto ❌";
+        }
+    }
+</script>
+
+</body>
+  </html>
